@@ -64,7 +64,7 @@ CREATE TABLE componente(
 );
 
 CREATE TABLE metrica(
-	id_leitura bigint primary key not null auto_increment,
+	id_metrica bigint primary key not null auto_increment,
     componente_id int not null,
     valor decimal(10,2),
 	data_captura timestamp not null default current_timestamp,
