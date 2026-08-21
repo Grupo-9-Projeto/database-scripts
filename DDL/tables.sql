@@ -31,6 +31,7 @@ CREATE TABLE dispositivo (
     categoria enum('switch', 'firewall', 'router') not null,
     modelo varchar(250) not null,
     ip varchar(100) not null,
+    endereco_mac varchar(100) not null unique,
     numero_serie varchar(100) not null,
     status enum('ativo', 'inativo', 'manutencao', 'alerta') not null default 'ativo',
 	criacao timestamp not null default current_timestamp,
