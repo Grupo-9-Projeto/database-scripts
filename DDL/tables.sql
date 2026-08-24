@@ -64,25 +64,25 @@ CREATE TABLE componente(
     constraint fk_componente_dispositivo foreign key (dispositivo_id) references dispositivo(id_dispositivo)
 );
 
-CREATE TABLE metrica(
-	id_metrica bigint primary key not null auto_increment,
-    componente_id int not null,
-    valor decimal(10,2),
-	data_captura timestamp not null default current_timestamp,
-    index componente_data_idx (componente_id, data_captura desc),
-    constraint fk_metrica_componente foreign key (componente_id) references componente(id_componente)
-);
+-- CREATE TABLE metrica(
+-- 	id_metrica bigint primary key not null auto_increment,
+--     componente_id int not null,
+--     valor decimal(10,2),
+-- 	data_captura timestamp not null default current_timestamp,
+--     index componente_data_idx (componente_id, data_captura desc),
+--     constraint fk_metrica_componente foreign key (componente_id) references componente(id_componente)
+-- );
 
-CREATE TABLE alerta(
-	id_alerta int primary key not null auto_increment,
-    componente_id int not null,
-    mensagem varchar(500) not null,
-    nivel enum('informacao', 'aviso', 'critico'),
-    valor decimal(10,2) not null,
-    limiar_momento decimal(10,2) not null,
-    notificado boolean not null default false,
-	criacao timestamp not null default current_timestamp,
-    index fk_alerta_componente_idx (componente_id),
-    index alerta_idx (criacao),
-    constraint fk_alerta_componente foreign key (componente_id) references componente(id_componente)
-);
+-- CREATE TABLE alerta(
+-- 	id_alerta int primary key not null auto_increment,
+--     componente_id int not null,
+--     mensagem varchar(500) not null,
+--     nivel enum('informacao', 'aviso', 'critico'),
+--     valor decimal(10,2) not null,
+--     limiar_momento decimal(10,2) not null,
+--     notificado boolean not null default false,
+-- 	criacao timestamp not null default current_timestamp,
+--     index fk_alerta_componente_idx (componente_id),
+--     index alerta_idx (criacao),
+--     constraint fk_alerta_componente foreign key (componente_id) references componente(id_componente)
+-- );
