@@ -14,7 +14,7 @@ CREATE TABLE usuario (
     nome varchar(250),
     email varchar(250) not null unique,
     senha_hash varchar(250),
-    cargo enum('administrador','analista','gestor') not null default 'analista',
+    cargo varchar(200) default 'analista',
     ativo boolean not null default true,
     token varchar(100),
     criacao timestamp not null default current_timestamp,
@@ -28,7 +28,8 @@ CREATE TABLE dispositivo (
 	id_dispositivo int primary key not null auto_increment,
     empresa_id int not null,
     hostname varchar(250) not null,
-    categoria enum('switch', 'firewall', 'router') not null,
+    -- switch firewall router...
+    categoria varchar(250) not null,
     modelo varchar(250) not null,
     ip varchar(100) not null,
     endereco_mac varchar(100) not null unique,
@@ -52,7 +53,8 @@ CREATE TABLE usuario_dispositivo(
 CREATE TABLE componente(
 	id_componente int primary key not null auto_increment,
     dispositivo_id int not null,
-    tipo enum('cpu', 'memoria', 'disco', 'rede') not null,
+    -- cpu rede ram disco
+    tipo varchar(100) not null,
     nome_identificador varchar(250) not null,
     capacidade decimal(10,2),
     unidade_medida varchar(20),
