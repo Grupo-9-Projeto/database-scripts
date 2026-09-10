@@ -26,15 +26,25 @@ CREATE TABLE usuario (
 
 CREATE TABLE categoria (
 	id_categoria int primary key not null auto_increment,
-    nome varchar(250) not null unique
+    nome varchar(250) not null unique,
+    criacao timestamp not null default current_timestamp
 );
+
+create table modelo (
+	id_modelo int not null auto_increment,
+	categoria_id int not null,
+    nome_modelo varchar(120) not null unique,
+    sku varchar(100) unique,
+    criacao timestamp not null default current_timestamp,
+    primary key (id_modelo),
+	constraint fk_modelo_categoria foreign key (categoria_id) references categoria (id_categoria)
+);
+
 
 CREATE TABLE dispositivo (
 	id_dispositivo int primary key not null auto_increment,
     empresa_id int not null,
-    -- switch firewall router...
-    categoria_id int,
-    modelo varchar(250) not null,
+    modelo_id int not null,
     ip varchar(100) not null,
     endereco_mac varchar(100) not null unique,
     numero_serie varchar(100) not null,
@@ -42,8 +52,9 @@ CREATE TABLE dispositivo (
 	criacao timestamp not null default current_timestamp,
     index fk_dispositivo_empresa_idx (empresa_id),
     constraint fk_dispositivo_empresa foreign key (empresa_id) references empresa(id_empresa),
-    constraint fk_dispositivo_categoria foreign key (categoria_id) references categoria(id_categoria)
+    constraint fk_dispositivo_modelo foreign key (modelo_id) references modelo(id_modelo)
 );
+
 
 CREATE TABLE usuario_dispositivo(
 	usuario_id int not null,
@@ -58,7 +69,8 @@ CREATE TABLE usuario_dispositivo(
 CREATE TABLE tipo_componente(
 	id_tipo int primary key not null auto_increment,
     nome varchar(100) not null unique,
-    unidade_medida varchar(50)
+    unidade_medida varchar(50),
+    criacao timestamp not null default current_timestamp
 );
 
 CREATE TABLE componente(
