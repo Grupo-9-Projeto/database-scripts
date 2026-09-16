@@ -1,3 +1,4 @@
+create database argos_db;
 use argos_db;
 
 CREATE TABLE empresa (

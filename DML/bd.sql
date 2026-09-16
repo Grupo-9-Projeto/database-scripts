@@ -50,4 +50,3 @@ INSERT INTO componente (dispositivo_id, tipo_id, nome_identificador, capacidade,
 (4, 2, 'Interface GigabitEthernet0/0/0 (WAN)', 1000.00, 800.00, 950.00);
 
 
--- select t.nome, c.limiar_aviso, c.limiar_critico from dispositivo d join componente c on c.dispositivo_id = d.id_dispositivo join tipo_componente t on t.id_tipo = c.tipo_id where d.endereco_mac = '9c:c7:d3:fe:61:5e' ;
