@@ -49,7 +49,7 @@ CREATE TABLE dispositivo (
     ip varchar(100) not null,
     endereco_mac varchar(100) not null unique,
     numero_serie varchar(100) not null,
-    status enum('ativo', 'inativo', 'manutencao', 'alerta') not null default 'ativo',
+    status_dispositivo varchar(150) check (status_dispositivo in ('ativo', 'inativo', 'manutencao', 'alerta')) not null default 'ativo',
 	criacao timestamp not null default current_timestamp,
     index fk_dispositivo_empresa_idx (empresa_id),
     constraint fk_dispositivo_empresa foreign key (empresa_id) references empresa(id_empresa),

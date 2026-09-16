@@ -16,7 +16,7 @@ INSERT INTO modelo ( categoria_id, nome_modelo, sku) VALUES
 
 
 -- adicione o seu mac no insert da linha 1
-INSERT INTO dispositivo (empresa_id, modelo_id, ip, endereco_mac, numero_serie, status) VALUES 
+INSERT INTO dispositivo (empresa_id, modelo_id, ip, endereco_mac, numero_serie, status_dispositivo) VALUES 
 (1,  1, '192.168.1.10', 'xx:xx:xx:xx:xx:xx', 'SN-CSCO-SW01', 'ativo'),
 (1,  1, '192.168.1.11', '00:1A:2B:3C:4D:11', 'SN-CSCO-SW02', 'ativo'),
 (1,  3, '192.168.1.1',  '00:1A:2B:3C:4D:20', 'SN-CSCO-FW01', 'ativo'),
