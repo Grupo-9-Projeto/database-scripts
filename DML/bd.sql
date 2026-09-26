@@ -49,4 +49,9 @@ INSERT INTO componente (dispositivo_id, tipo_id, nome_identificador, capacidade,
 (4, 3, 'System Memory', 4.00, 80.00, 90.00),
 (4, 2, 'Interface GigabitEthernet0/0/0 (WAN)', 1000.00, 800.00, 950.00);
 
+select * from empresa;
 
+INSERT INTO usuario (empresa_id, nome, email, senha_hash, cargo) VALUES
+(1, "adm", "adm@cisco.com", "Senha123#", "gerente");
+select * from usuario;
+delete from usuario where nome = "adm";
