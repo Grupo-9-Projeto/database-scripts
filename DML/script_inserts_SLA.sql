@@ -1,103 +1,115 @@
 USE argos_db;
 
--- Insert empresa ADM - Cisco Systems
-INSERT INTO empresa (
+INSERT INTO empresa_fornecedora (
     nome_fantasia,
-    cnpj,
-    empresa_adm
+    cnpj
 ) VALUES (
     'Cisco Systems',
-    '67.670.067/0001-10',
-    NULL
+    '67.670.067/0001-10'
 );
 
 
--- Empresas administradas pela Cisco
-INSERT INTO empresa (
+INSERT INTO empresa_cliente (
     nome_fantasia,
-    cnpj,
-    empresa_adm
+    cnpj
 ) VALUES
 (
     'Tech Solutions Brasil',
-    '12.345.678/0001-90',
-    1
+    '12.345.678/0001-90'
 ),
 (
     'Nexus Telecom',
-    '23.456.789/0001-81',
-    1
+    '23.456.789/0001-81'
 ),
 (
     'DataCorp Tecnologia',
-    '34.567.890/0001-72',
-    1
+    '34.567.890/0001-72'
+),
+(
+    'Global Networks',
+    '45.678.901/0001-63'
 );
 
+-- Todos os usuários trabalham na Cisco Systems, e vão ter acesso a diferentes empresas cliente
 INSERT INTO usuario (
     gestor_id,
     nome,
     email,
     senha_hash,
-    cargo
+    cargo,
+    fk_empresa_fornecedora
 ) VALUES
 (
     NULL,
     'Carlos Silva',
     'carlos.silva@cisco.com',
     'Senha123#',
-    'gerente'
+    'gerente',
+    1
 ),
 (
     1,
     'Eduardo Santos',
     'eduardo.santos@cisco.com',
     'Senha123#',
-    'analista'
+    'analista',
+    1
 ),
 (
     1,
     'Mariana Oliveira',
     'mariana.oliveira@cisco.com',
     'Senha123#',
-    'analista'
+    'analista',
+    1
 ),
 (
     1,
     'Rafael Costa',
     'rafael.costa@cisco.com',
     'Senha123#',
-    'gerente'
+    'gerente',
+    1
 );
 
+
+-- ID 1
 INSERT INTO usuario_empresa (
     usuario_id,
     empresa_id
 ) VALUES
+(1, 1),
 (1, 2),
 (1, 3),
 (1, 4);
 
-INSERT INTO usuario_empresa (
-    usuario_id,
-    empresa_id
-) VALUES
-(2, 2),
-(2, 3);
 
+-- ID 2
 INSERT INTO usuario_empresa (
     usuario_id,
     empresa_id
 ) VALUES
-(3, 2),
-(3, 4);
+(2, 1),
+(2, 2);
 
+
+-- ID 3
 INSERT INTO usuario_empresa (
     usuario_id,
     empresa_id
 ) VALUES
-(4, 3),
+(3, 1),
+(3, 3);
+
+
+-- ID 4
+INSERT INTO usuario_empresa (
+    usuario_id,
+    empresa_id
+) VALUES
+(4, 2),
 (4, 4);
+
 
 INSERT INTO categoria (
     nome
@@ -105,6 +117,7 @@ INSERT INTO categoria (
 ('Switch'),
 ('Firewall'),
 ('Router');
+
 
 INSERT INTO modelo (
     categoria_id,
@@ -132,16 +145,18 @@ INSERT INTO modelo (
     'ISR4331/K9'
 );
 
+
+-- empresa_cliente - ID 1
 INSERT INTO dispositivo (
     empresa_id,
     modelo_id,
     ip,
     endereco_mac,
     numero_serie,
-    status
+    status_dispositivo
 ) VALUES
 (
-    2,
+    1,
     1,
     '192.168.1.10',
     '00:1A:2B:3C:4D:10',
@@ -149,7 +164,7 @@ INSERT INTO dispositivo (
     'ativo'
 ),
 (
-    2,
+    1,
     2,
     '192.168.1.11',
     '00:1A:2B:3C:4D:11',
@@ -157,16 +172,18 @@ INSERT INTO dispositivo (
     'ativo'
 );
 
+
+-- empresa_cliente - ID 2
 INSERT INTO dispositivo (
     empresa_id,
     modelo_id,
     ip,
     endereco_mac,
     numero_serie,
-    status
+    status_dispositivo
 ) VALUES
 (
-    3,
+    2,
     3,
     '192.168.2.1',
     '00:1A:2B:3C:4D:20',
@@ -174,7 +191,7 @@ INSERT INTO dispositivo (
     'ativo'
 ),
 (
-    3,
+    2,
     4,
     '10.0.0.1',
     '00:1A:2B:3C:4D:30',
@@ -182,16 +199,18 @@ INSERT INTO dispositivo (
     'ativo'
 );
 
+
+-- empresa_cliente - ID 3
 INSERT INTO dispositivo (
     empresa_id,
     modelo_id,
     ip,
     endereco_mac,
     numero_serie,
-    status
+    status_dispositivo
 ) VALUES
 (
-    4,
+    3,
     2,
     '192.168.3.10',
     '00:1A:2B:3C:4D:40',
@@ -199,13 +218,41 @@ INSERT INTO dispositivo (
     'ativo'
 ),
 (
-    4,
+    3,
     3,
     '192.168.3.1',
     '00:1A:2B:3C:4D:50',
     'SN-CSCO-FW02',
-    'ativo'
+    'alerta'
 );
+
+
+-- empresa_cliente - ID 4
+INSERT INTO dispositivo (
+    empresa_id,
+    modelo_id,
+    ip,
+    endereco_mac,
+    numero_serie,
+    status_dispositivo
+) VALUES
+(
+    4,
+    1,
+    '192.168.4.10',
+    '00:1A:2B:3C:4D:60',
+    'SN-CSCO-SW04',
+    'ativo'
+),
+(
+    4,
+    4,
+    '10.0.4.1',
+    '00:1A:2B:3C:4D:70',
+    'SN-CSCO-RT02',
+    'manutencao'
+);
+
 
 INSERT INTO tipo_componente (
     nome,
@@ -215,6 +262,14 @@ INSERT INTO tipo_componente (
 ('Rede', 'Mbps'),
 ('RAM', 'GB'),
 ('Disco', 'GB');
+
+
+
+-- =====================================================
+-- Tech Solutions
+-- Nexus 9300
+-- dispositivo = 1
+-- =====================================================
 
 INSERT INTO componente (
     dispositivo_id,
@@ -262,6 +317,13 @@ INSERT INTO componente (
     950.00
 );
 
+
+-- =====================================================
+-- Tech Solutions
+-- Catalyst 9300
+-- dispositivo = 2
+-- =====================================================
+
 INSERT INTO componente (
     dispositivo_id,
     tipo_id,
@@ -298,6 +360,13 @@ INSERT INTO componente (
     85.00,
     95.00
 );
+
+
+-- =====================================================
+-- Nexus Telecom
+-- Firepower 1010
+-- dispositivo = 3
+-- =====================================================
 
 INSERT INTO componente (
     dispositivo_id,
@@ -345,6 +414,13 @@ INSERT INTO componente (
     90.00
 );
 
+
+-- =====================================================
+-- Nexus Telecom
+-- ISR 4331
+-- dispositivo = 4
+-- =====================================================
+
 INSERT INTO componente (
     dispositivo_id,
     tipo_id,
@@ -381,6 +457,13 @@ INSERT INTO componente (
     850.00,
     950.00
 );
+
+
+-- =====================================================
+-- DataCorp
+-- Catalyst 9300
+-- dispositivo = 5
+-- =====================================================
 
 INSERT INTO componente (
     dispositivo_id,
@@ -420,6 +503,12 @@ INSERT INTO componente (
 );
 
 
+-- =====================================================
+-- DataCorp
+-- Firepower 1010
+-- dispositivo = 6
+-- =====================================================
+
 INSERT INTO componente (
     dispositivo_id,
     tipo_id,
@@ -457,6 +546,95 @@ INSERT INTO componente (
     90.00
 );
 
+
+-- =====================================================
+-- Global Networks
+-- Nexus 9300
+-- dispositivo = 7
+-- =====================================================
+
+INSERT INTO componente (
+    dispositivo_id,
+    tipo_id,
+    nome_identificador,
+    capacidade,
+    limiar_atencao,
+    limiar_alto,
+    limiar_critico
+) VALUES
+(
+    7,
+    1,
+    'CPU Core 0',
+    100.00,
+    70.00,
+    80.00,
+    90.00
+),
+(
+    7,
+    3,
+    'DRAM System Memory',
+    16.00,
+    70.00,
+    80.00,
+    90.00
+),
+(
+    7,
+    2,
+    'Interface GigabitEthernet1/0/1',
+    1000.00,
+    700.00,
+    850.00,
+    950.00
+);
+
+
+-- =====================================================
+-- Global Networks
+-- ISR 4331
+-- dispositivo = 8
+-- =====================================================
+
+INSERT INTO componente (
+    dispositivo_id,
+    tipo_id,
+    nome_identificador,
+    capacidade,
+    limiar_atencao,
+    limiar_alto,
+    limiar_critico
+) VALUES
+(
+    8,
+    1,
+    'CPU IOS-XE Control Processor',
+    100.00,
+    75.00,
+    85.00,
+    90.00
+),
+(
+    8,
+    3,
+    'System Memory',
+    4.00,
+    70.00,
+    80.00,
+    90.00
+),
+(
+    8,
+    2,
+    'Interface GigabitEthernet0/0/0 (WAN)',
+    1000.00,
+    700.00,
+    850.00,
+    950.00
+);
+
+
 INSERT INTO Contrato_SLA (
     nivel_SLA,
     limite_resposta,
@@ -467,21 +645,26 @@ INSERT INTO Contrato_SLA (
     'Gold',
     '4 horas',
     'ativo',
-    2
+    1
 ),
 (
     'Platinum',
     '2 horas',
     'ativo',
-    3
+    2
 ),
 (
     'Silver',
     '8 horas',
     'ativo',
+    3
+),
+(
+    'Gold',
+    '4 horas',
+    'ativo',
     4
 );
-
 
 INSERT INTO Alerta (
     registrado_em,
@@ -522,11 +705,15 @@ INSERT INTO Alerta (
     CURRENT_TIMESTAMP,
     'atencao',
     18
+),
+(
+    CURRENT_TIMESTAMP,
+    'critico',
+    20
 );
 
 
-
--- Exemplo de indisponibilidade já encerrada
+-- Indisponibilidade encerrada
 INSERT INTO indisponibilidade (
     inicio_indisp,
     fim_indisp,
@@ -539,7 +726,7 @@ INSERT INTO indisponibilidade (
 );
 
 
--- Outra indisponibilidade encerrada
+-- Indisponibilidade encerrada
 INSERT INTO indisponibilidade (
     inicio_indisp,
     fim_indisp,
@@ -561,69 +748,55 @@ INSERT INTO indisponibilidade (
 (
     DATE_SUB(CURRENT_TIMESTAMP, INTERVAL 30 MINUTE),
     NULL,
-    5
+    6
 );
 
 
+-- Empresas clientes
+SELECT *
+FROM empresa_cliente;
 
--- Empresas e suas administradoras
+
+-- Empresa fornecedora
+SELECT *
+FROM empresa_fornecedora;
+
+
+-- Usuários e empresa fornecedora
 SELECT
-    e.id_empresa,
-    e.nome_fantasia AS empresa,
-    adm.nome_fantasia AS empresa_administradora
-FROM empresa e
-LEFT JOIN empresa adm
-    ON e.empresa_adm = adm.id_empresa;
+    u.id_usuario,
+    u.nome,
+    u.email,
+    u.cargo,
+    ef.nome_fantasia AS empresa_fornecedora
+FROM usuario u
+JOIN empresa_fornecedora ef
+    ON u.fk_empresa_fornecedora = ef.id_empresa_fornecedora;
 
 
 -- Usuários e empresas às quais possuem acesso
 SELECT
-    u.id_usuario,
     u.nome AS usuario,
-    u.cargo,
-    e.nome_fantasia AS empresa_acessivel
+    ec.nome_fantasia AS empresa_cliente
 FROM usuario u
 JOIN usuario_empresa ue
     ON u.id_usuario = ue.usuario_id
-JOIN empresa e
-    ON ue.empresa_id = e.id_empresa
-ORDER BY u.id_usuario, e.nome_fantasia;
+JOIN empresa_cliente ec
+    ON ue.empresa_id = ec.id_empresa
+ORDER BY u.nome, ec.nome_fantasia;
 
 
 -- Dispositivos por empresa
 SELECT
-    e.nome_fantasia AS empresa,
-    d.id_dispositivo,
+    ec.nome_fantasia AS empresa_cliente,
     d.ip,
-    d.status,
-    m.nome_modelo AS modelo
+    d.status_dispositivo,
+    m.nome_modelo
 FROM dispositivo d
-JOIN empresa e
-    ON d.empresa_id = e.id_empresa
+JOIN empresa_cliente ec
+    ON d.empresa_id = ec.id_empresa
 JOIN modelo m
     ON d.modelo_id = m.id_modelo;
-
-
--- Componentes por dispositivo
-SELECT
-    e.nome_fantasia AS empresa,
-    d.ip,
-    m.nome_modelo AS modelo,
-    c.nome_identificador AS componente,
-    tc.nome AS tipo,
-    c.capacidade,
-    c.limiar_atencao,
-    c.limiar_alto,
-    c.limiar_critico
-FROM componente c
-JOIN dispositivo d
-    ON c.dispositivo_id = d.id_dispositivo
-JOIN empresa e
-    ON d.empresa_id = e.id_empresa
-JOIN modelo m
-    ON d.modelo_id = m.id_modelo
-JOIN tipo_componente tc
-    ON c.tipo_id = tc.id_tipo;
 
 
 -- Alertas
@@ -631,27 +804,27 @@ SELECT
     a.idAlerta,
     a.registrado_em,
     a.nivel_alerta,
-    c.nome_identificador AS componente,
+    ec.nome_fantasia AS empresa_cliente,
     d.ip,
-    e.nome_fantasia AS empresa
+    c.nome_identificador AS componente
 FROM Alerta a
 JOIN componente c
     ON a.fkComponente = c.id_componente
 JOIN dispositivo d
     ON c.dispositivo_id = d.id_dispositivo
-JOIN empresa e
-    ON d.empresa_id = e.id_empresa;
+JOIN empresa_cliente ec
+    ON d.empresa_id = ec.id_empresa;
 
 
 -- Indisponibilidades
 SELECT
     i.idindisponibilidade,
-    e.nome_fantasia AS empresa,
+    ec.nome_fantasia AS empresa_cliente,
     d.ip,
     i.inicio_indisp,
     i.fim_indisp
 FROM indisponibilidade i
 JOIN dispositivo d
     ON i.fk_dispositivo = d.id_dispositivo
-JOIN empresa e
-    ON d.empresa_id = e.id_empresa;
+JOIN empresa_cliente ec
+    ON d.empresa_id = ec.id_empresa;

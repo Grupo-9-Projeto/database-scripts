@@ -5,9 +5,7 @@ CREATE TABLE empresa_cliente (
     id_empresa INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     nome_fantasia VARCHAR(100) NOT NULL,
     cnpj VARCHAR(18) NOT NULL UNIQUE,
-    criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    INDEX fk_empresa_adm_idx (empresa_adm)
+    criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE usuario (
@@ -20,10 +18,16 @@ CREATE TABLE usuario (
     ativo TINYINT(1) NOT NULL DEFAULT TRUE,
     token VARCHAR(100),
     criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fk_empresa_fornecedora INT NOT NULL,
+    
 
     CONSTRAINT fk_usuario_gestor
         FOREIGN KEY (gestor_id)
         REFERENCES usuario(id_usuario),
+        
+	constraint fk_usuario_empresa_fornecedora
+		foreign key (fk_empresa_fornecedora)
+        references empresa_fornecedora(id_empresa_fornecedora),
 
     INDEX fk_usuario_gestor_idx (gestor_id)
 );
@@ -41,9 +45,16 @@ CREATE TABLE usuario_empresa (
 
     CONSTRAINT fk_usuario_empresa_empresa
         FOREIGN KEY (empresa_id)
-        REFERENCES empresa(id_empresa),
+        REFERENCES empresa_cliente(id_empresa),
 
     INDEX fk_usuario_empresa_empresa_idx (empresa_id)
+);
+
+CREATE TABLE empresa_fornecedora(
+	id_empresa_fornecedora INT PRIMARY KEY NOT NULL,
+    nome_fantasia VARCHAR(100) NOT NULL,
+    cnpj VARCHAR(18) NOT NULL UNIQUE,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE categoria (
@@ -78,7 +89,7 @@ CREATE TABLE dispositivo (
 
     CONSTRAINT fk_dispositivo_empresa
         FOREIGN KEY (empresa_id)
-        REFERENCES empresa(id_empresa),
+        REFERENCES empresa_cliente(id_empresa),
 
     CONSTRAINT fk_dispositivo_modelo
         FOREIGN KEY (modelo_id)
@@ -128,7 +139,7 @@ CREATE TABLE Contrato_SLA (
 
     CONSTRAINT fk_contrato_sla_empresa
         FOREIGN KEY (fkEmpresa)
-        REFERENCES empresa(id_empresa),
+        REFERENCES empresa_cliente(id_empresa),
 
     INDEX fk_contrato_sla_empresa_idx (fkEmpresa)
 );
