@@ -1,6 +1,30 @@
+-- =====================================================
+-- ARGOS - criação das tabelas (escopo SLA)
+-- Rode ESTE arquivo primeiro e depois o script_inserts_SLA.sql
+-- ATENÇÃO: os DROP TABLE abaixo apagam as tabelas e os dados
+-- existentes em argos_db para o script poder ser re-executado.
+-- =====================================================
+
 CREATE DATABASE IF NOT EXISTS argos_db;
 USE argos_db;
 
+DROP TABLE IF EXISTS Alerta;
+DROP TABLE IF EXISTS indisponibilidade;
+DROP TABLE IF EXISTS Contrato_SLA;
+DROP TABLE IF EXISTS componente;
+DROP TABLE IF EXISTS tipo_componente;
+DROP TABLE IF EXISTS dispositivo;
+DROP TABLE IF EXISTS modelo;
+DROP TABLE IF EXISTS categoria;
+DROP TABLE IF EXISTS usuario_empresa;
+DROP TABLE IF EXISTS usuario;
+DROP TABLE IF EXISTS empresa_fornecedora;
+DROP TABLE IF EXISTS empresa_cliente;
+
+
+-- -----------------------------------------------------
+-- Empresas
+-- -----------------------------------------------------
 CREATE TABLE empresa_cliente (
     id_empresa INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     nome_fantasia VARCHAR(100) NOT NULL,
@@ -8,10 +32,21 @@ CREATE TABLE empresa_cliente (
     criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+CREATE TABLE empresa_fornecedora (
+    id_empresa_fornecedora INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    nome_fantasia VARCHAR(100) NOT NULL,
+    cnpj VARCHAR(18) NOT NULL UNIQUE,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+
+-- -----------------------------------------------------
+-- Usuários
+-- -----------------------------------------------------
 CREATE TABLE usuario (
     id_usuario INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     gestor_id INT,
-    nome VARCHAR(250) NOT NULL,
+    nome VARCHAR(250),
     email VARCHAR(250) NOT NULL UNIQUE,
     senha_hash VARCHAR(250),
     cargo VARCHAR(200) DEFAULT 'analista',
@@ -19,17 +54,17 @@ CREATE TABLE usuario (
     token VARCHAR(100),
     criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     fk_empresa_fornecedora INT NOT NULL,
-    
 
     CONSTRAINT fk_usuario_gestor
         FOREIGN KEY (gestor_id)
         REFERENCES usuario(id_usuario),
-        
-	constraint fk_usuario_empresa_fornecedora
-		foreign key (fk_empresa_fornecedora)
-        references empresa_fornecedora(id_empresa_fornecedora),
 
-    INDEX fk_usuario_gestor_idx (gestor_id)
+    CONSTRAINT fk_usuario_empresa_fornecedora
+        FOREIGN KEY (fk_empresa_fornecedora)
+        REFERENCES empresa_fornecedora(id_empresa_fornecedora),
+
+    INDEX fk_usuario_gestor_idx (gestor_id),
+    INDEX fk_usuario_empresa_fornecedora_idx (fk_empresa_fornecedora)
 );
 
 CREATE TABLE usuario_empresa (
@@ -50,13 +85,10 @@ CREATE TABLE usuario_empresa (
     INDEX fk_usuario_empresa_empresa_idx (empresa_id)
 );
 
-CREATE TABLE empresa_fornecedora(
-	id_empresa_fornecedora INT PRIMARY KEY NOT NULL,
-    nome_fantasia VARCHAR(100) NOT NULL,
-    cnpj VARCHAR(18) NOT NULL UNIQUE,
-    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
 
+-- -----------------------------------------------------
+-- Catálogo de equipamentos
+-- -----------------------------------------------------
 CREATE TABLE categoria (
     id_categoria INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     nome VARCHAR(250) NOT NULL UNIQUE,
@@ -130,6 +162,10 @@ CREATE TABLE componente (
     INDEX fk_componente_tipo_idx (tipo_id)
 );
 
+
+-- -----------------------------------------------------
+-- SLA, alertas e indisponibilidade
+-- -----------------------------------------------------
 CREATE TABLE Contrato_SLA (
     idContrato_SLA INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     nivel_SLA VARCHAR(45) NOT NULL,
@@ -143,7 +179,6 @@ CREATE TABLE Contrato_SLA (
 
     INDEX fk_contrato_sla_empresa_idx (fkEmpresa)
 );
-
 
 CREATE TABLE Alerta (
     idAlerta INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
@@ -160,8 +195,8 @@ CREATE TABLE Alerta (
 
 CREATE TABLE indisponibilidade (
     idindisponibilidade INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    inicio_indisp TIMESTAMP NOT NULL,
-    fim_indisp TIMESTAMP NULL,
+    inicio_indisp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fim_indisp TIMESTAMP NULL DEFAULT NULL,
     fk_dispositivo INT NOT NULL,
 
     CONSTRAINT fk_indisponibilidade_dispositivo

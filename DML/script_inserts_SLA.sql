@@ -1,3 +1,9 @@
+-- =====================================================
+-- ARGOS - dados de exemplo (escopo SLA)
+-- Rode DEPOIS do script_tabelas_sla.sql, uma única vez
+-- (as tabelas são recriadas pelo outro script, então para repetir rode os dois em ordem)
+-- =====================================================
+
 USE argos_db;
 
 INSERT INTO empresa_fornecedora (
