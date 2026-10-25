@@ -139,6 +139,9 @@ CREATE TABLE tipo_componente (
     criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+#nome não pode ser unique. vai querbar o sentido de ter uma tablea pro tipo do componente. o certo seria ter uma N/N pro componente e pro seu tipo, mas não tem
+ALTER TABLE tipo_componente DROP INDEX nome;
+
 CREATE TABLE componente (
     id_componente INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     dispositivo_id INT NOT NULL,

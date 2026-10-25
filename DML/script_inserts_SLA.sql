@@ -767,9 +767,3 @@ INSERT INTO usuario_empresa (
 (2, 2),
 (2, 3),
 (2, 4);
-
-SELECT * FROM usuario_empresa;
-SELECT * FROM usuario;
-SELECT * FROM modelo;
-
-SELECT * FROM dispositivo;
