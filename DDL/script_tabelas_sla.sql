@@ -67,6 +67,7 @@ CREATE TABLE usuario (
     INDEX fk_usuario_empresa_fornecedora_idx (fk_empresa_fornecedora)
 );
 
+
 CREATE TABLE usuario_empresa (
     usuario_id INT NOT NULL,
     empresa_id INT NOT NULL,
@@ -138,6 +139,9 @@ CREATE TABLE tipo_componente (
     criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+#nome não pode ser unique. vai querbar o sentido de ter uma tablea pro tipo do componente. o certo seria ter uma N/N pro componente e pro seu tipo, mas não tem
+ALTER TABLE tipo_componente DROP INDEX nome;
+
 CREATE TABLE componente (
     id_componente INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     dispositivo_id INT NOT NULL,
@@ -205,3 +209,5 @@ CREATE TABLE indisponibilidade (
 
     INDEX fk_indisponibilidade_dispositivo_idx (fk_dispositivo)
 );
+
+SELECT * FROM usuario;
