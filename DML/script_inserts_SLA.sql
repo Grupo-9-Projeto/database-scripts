@@ -36,86 +36,6 @@ INSERT INTO empresa_cliente (
     '45.678.901/0001-63'
 );
 
--- Todos os usuários trabalham na Cisco Systems, e vão ter acesso a diferentes empresas cliente
-INSERT INTO usuario (
-    gestor_id,
-    nome,
-    email,
-    senha_hash,
-    cargo,
-    fk_empresa_fornecedora
-) VALUES
-(
-    NULL,
-    'Carlos Silva',
-    'carlos.silva@cisco.com',
-    'Senha123#',
-    'gerente',
-    1
-),
-(
-    1,
-    'Eduardo Santos',
-    'eduardo.santos@cisco.com',
-    'Senha123#',
-    'analista',
-    1
-),
-(
-    1,
-    'Mariana Oliveira',
-    'mariana.oliveira@cisco.com',
-    'Senha123#',
-    'analista',
-    1
-),
-(
-    1,
-    'Rafael Costa',
-    'rafael.costa@cisco.com',
-    'Senha123#',
-    'gerente',
-    1
-);
-
-
--- ID 1
-INSERT INTO usuario_empresa (
-    usuario_id,
-    empresa_id
-) VALUES
-(1, 1),
-(1, 2),
-(1, 3),
-(1, 4);
-
-
--- ID 2
-INSERT INTO usuario_empresa (
-    usuario_id,
-    empresa_id
-) VALUES
-(2, 1),
-(2, 2);
-
-
--- ID 3
-INSERT INTO usuario_empresa (
-    usuario_id,
-    empresa_id
-) VALUES
-(3, 1),
-(3, 3);
-
-
--- ID 4
-INSERT INTO usuario_empresa (
-    usuario_id,
-    empresa_id
-) VALUES
-(4, 2),
-(4, 4);
-
 
 INSERT INTO categoria (
     nome
@@ -834,3 +754,22 @@ JOIN dispositivo d
     ON i.fk_dispositivo = d.id_dispositivo
 JOIN empresa_cliente ec
     ON d.empresa_id = ec.id_empresa;
+    
+    
+
+
+-- ID 1
+INSERT INTO usuario_empresa (
+    usuario_id,
+    empresa_id
+) VALUES
+(2, 1),
+(2, 2),
+(2, 3),
+(2, 4);
+
+SELECT * FROM usuario_empresa;
+SELECT * FROM usuario;
+SELECT * FROM modelo;
+
+SELECT * FROM dispositivo;

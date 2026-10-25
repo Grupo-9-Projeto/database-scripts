@@ -67,6 +67,7 @@ CREATE TABLE usuario (
     INDEX fk_usuario_empresa_fornecedora_idx (fk_empresa_fornecedora)
 );
 
+
 CREATE TABLE usuario_empresa (
     usuario_id INT NOT NULL,
     empresa_id INT NOT NULL,
@@ -205,3 +206,5 @@ CREATE TABLE indisponibilidade (
 
     INDEX fk_indisponibilidade_dispositivo_idx (fk_dispositivo)
 );
+
+SELECT * FROM usuario;
