@@ -1,0 +1,5 @@
+FROM mysql:8.4
+
+ENV MYSQL_DATABASE=argos_db
+
+COPY SCRIPT_COMPLETO/init.sql /docker-entrypoint-initdb.d/01-init.sql

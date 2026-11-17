@@ -188,12 +188,19 @@ CREATE TABLE Alerta (
     idAlerta INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     registrado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     nivel_alerta VARCHAR(45) NOT NULL,
+    valor_registrado DECIMAL(10,2) NULL,
+    unidade_medida VARCHAR(20) NULL,
+    descricao VARCHAR(255) NULL,
+    jira_key VARCHAR(30) NULL,
+    status_jira VARCHAR(50) NULL,
+    atualizado_em TIMESTAMP NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP,
     fkComponente INT NOT NULL,
 
     CONSTRAINT fk_alerta_componente
         FOREIGN KEY (fkComponente)
         REFERENCES componente(id_componente),
 
+	INDEX idx_alerta_jira_key (jira_key),
     INDEX fk_alerta_componente_idx (fkComponente)
 );
 

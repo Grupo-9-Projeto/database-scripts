@@ -890,6 +890,18 @@ INSERT INTO indisponibilidade (
 );
 
 
+-- Usuários de teste (senha dos dois: argos123)
+-- O gerente entra primeiro porque o analista referencia ele em gestor_id
+INSERT INTO usuario (id_usuario, gestor_id, nome, email, senha_hash, cargo, ativo, fk_empresa_fornecedora) VALUES
+(2, NULL, 'Gerente Argos', 'gerente@argos.com',
+ '$2b$10$B510MXo1uJLxE8VSqj6Qv.KwZHoEEUyRIe/H3D.sxKqySoIstsBBi', 'gerente', 1, 1);
+
+INSERT INTO usuario (id_usuario, gestor_id, nome, email, senha_hash, cargo, ativo, fk_empresa_fornecedora) VALUES
+(1, 2, 'Analista Argos', 'analista@argos.com',
+ '$2b$10$B510MXo1uJLxE8VSqj6Qv.KwZHoEEUyRIe/H3D.sxKqySoIstsBBi', 'analista', 1, 1);
+
+ INSERT INTO usuario_empresa (usuario_id, empresa_id) VALUES (1, 1), (1, 2);
+
 -- ID 1
 INSERT INTO usuario_empresa (
     usuario_id,
