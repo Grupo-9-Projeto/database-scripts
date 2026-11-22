@@ -48,10 +48,9 @@ INSERT INTO tipo_componente (nome, unidade_medida) VALUES
 INSERT INTO empresa_cliente (nome_fantasia, cnpj) VALUES
 ('Empresa Cliente Principal', '00.000.000/0001-91');
 
-INSERT INTO usuario_empresa (usuario_id, empresa_id) VALUES
-(1, 1),
-(2, 1),
-(3, 1);
+INSERT INTO usuario_empresa (usuario_id, empresa_id)
+SELECT id_usuario, 1
+FROM usuario;
 
 INSERT INTO Contrato_SLA (fkEmpresa, fkPlano, status_sla, data_inicio, data_fim) VALUES
 (1, 2, 'ativo', CURDATE(), DATE_ADD(CURDATE(), INTERVAL 1 YEAR));

@@ -25,11 +25,10 @@ INSERT INTO empresa_cliente (nome_fantasia, cnpj) VALUES
 ('Global Networks',       '45.678.901/0001-63'),
 ('Empresa Teste',         '00.000.000/0001-91');
 
--- Acesso dos usuários às empresas (inclui empresa 5 para super, gerente e analista)
-INSERT INTO usuario_empresa (usuario_id, empresa_id) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4), (1, 5),
-(2, 1), (2, 2), (2, 3), (2, 5),
-(3, 1), (3, 2), (3, 5);
+-- Acesso dos usuários às empresas
+INSERT INTO usuario_empresa (usuario_id, empresa_id)
+SELECT id_usuario, 1
+FROM usuario;
 
 -- 4. Catálogo de equipamentos e planos SLA
 INSERT INTO categoria (nome) VALUES
