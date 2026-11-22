@@ -14,21 +14,6 @@ USE argos_db;
 DROP TABLE IF EXISTS Alerta;
 DROP TABLE IF EXISTS alerta;
 DROP TABLE IF EXISTS indisponibilidade;
-DROP TABLE IF EXISTS Contrato_SLA;
-DROP TABLE IF EXISTS componente;
-DROP TABLE IF EXISTS tipo_componente;
-DROP TABLE IF EXISTS dispositivo;
-DROP TABLE IF EXISTS modelo;
-DROP TABLE IF EXISTS categoria;
-DROP TABLE IF EXISTS usuario_empresa;
-DROP TABLE IF EXISTS usuario;
-DROP TABLE IF EXISTS empresa_fornecedora;
-DROP TABLE IF EXISTS empresa_cliente;
-CREATE DATABASE IF NOT EXISTS argos_db;
-USE argos_db;
-
-DROP TABLE IF EXISTS Alerta;
-DROP TABLE IF EXISTS indisponibilidade;
 DROP TABLE IF EXISTS componente;
 DROP TABLE IF EXISTS dispositivo;
 DROP TABLE IF EXISTS Contrato_SLA;
@@ -41,6 +26,10 @@ DROP TABLE IF EXISTS usuario;
 DROP TABLE IF EXISTS empresa_fornecedora;
 DROP TABLE IF EXISTS empresa_cliente;
 
+
+-- -----------------------------------------------------
+-- Empresas
+-- -----------------------------------------------------
 CREATE TABLE empresa_cliente (
     id_empresa INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     nome_fantasia VARCHAR(100) NOT NULL,
@@ -55,6 +44,10 @@ CREATE TABLE empresa_fornecedora (
     criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+
+-- -----------------------------------------------------
+-- Usuários
+-- -----------------------------------------------------
 CREATE TABLE usuario (
     id_usuario INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     gestor_id INT,
@@ -97,6 +90,10 @@ CREATE TABLE usuario_empresa (
     INDEX fk_usuario_empresa_empresa_idx (empresa_id)
 );
 
+
+-- -----------------------------------------------------
+-- Catálogo de equipamentos e planos SLA
+-- -----------------------------------------------------
 CREATE TABLE categoria (
     id_categoria INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     nome VARCHAR(250) NOT NULL UNIQUE,
@@ -153,6 +150,10 @@ CREATE TABLE Contrato_SLA (
     INDEX fk_contrato_sla_plano_idx (fkPlano)
 );
 
+
+-- -----------------------------------------------------
+-- Dispositivos e componentes
+-- -----------------------------------------------------
 CREATE TABLE dispositivo (
     id_dispositivo INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     empresa_id INT NOT NULL,
@@ -213,24 +214,11 @@ CREATE TABLE componente (
     INDEX fk_componente_tipo_idx (tipo_id)
 );
 
+
 -- -----------------------------------------------------
--- SLA, alertas e indisponibilidade
+-- Alertas e indisponibilidade
 -- -----------------------------------------------------
-CREATE TABLE Contrato_SLA (
-    idContrato_SLA INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    nivel_SLA VARCHAR(45) NOT NULL,
-    limite_resposta VARCHAR(45) NOT NULL,
-    status_sla VARCHAR(45) NOT NULL,
-    fkEmpresa INT NOT NULL,
-
-    CONSTRAINT fk_contrato_sla_empresa
-        FOREIGN KEY (fkEmpresa)
-        REFERENCES empresa_cliente(id_empresa),
-
-    INDEX fk_contrato_sla_empresa_idx (fkEmpresa)
-);
-
-CREATE TABLE Alerta (
+CREATE TABLE alerta (
     idAlerta INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     registrado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     nivel_alerta VARCHAR(45) NOT NULL,
