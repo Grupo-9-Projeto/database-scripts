@@ -5,10 +5,14 @@
 -- existentes em argos_db para o script poder ser re-executado.
 -- =====================================================
 
-CREATE DATABASE IF NOT EXISTS argos_db;
+CREATE DATABASE IF NOT EXISTS argos_db
+    CHARACTER SET utf8mb4
+    COLLATE utf8mb4_unicode_ci;
+
 USE argos_db;
 
 DROP TABLE IF EXISTS Alerta;
+DROP TABLE IF EXISTS alerta;
 DROP TABLE IF EXISTS indisponibilidade;
 DROP TABLE IF EXISTS Contrato_SLA;
 DROP TABLE IF EXISTS componente;
@@ -66,7 +70,6 @@ CREATE TABLE usuario (
     INDEX fk_usuario_gestor_idx (gestor_id),
     INDEX fk_usuario_empresa_fornecedora_idx (fk_empresa_fornecedora)
 );
-
 
 CREATE TABLE usuario_empresa (
     usuario_id INT NOT NULL,
@@ -134,13 +137,10 @@ CREATE TABLE dispositivo (
 
 CREATE TABLE tipo_componente (
     id_tipo INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
-    nome VARCHAR(100) NOT NULL UNIQUE,
+    nome VARCHAR(100) NOT NULL,
     unidade_medida VARCHAR(50),
     criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-
-#nome não pode ser unique. vai querbar o sentido de ter uma tablea pro tipo do componente. o certo seria ter uma N/N pro componente e pro seu tipo, mas não tem
-ALTER TABLE tipo_componente DROP INDEX nome;
 
 CREATE TABLE componente (
     id_componente INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
@@ -184,7 +184,7 @@ CREATE TABLE Contrato_SLA (
     INDEX fk_contrato_sla_empresa_idx (fkEmpresa)
 );
 
-CREATE TABLE Alerta (
+CREATE TABLE alerta (
     idAlerta INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     registrado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     nivel_alerta VARCHAR(45) NOT NULL,
@@ -200,7 +200,8 @@ CREATE TABLE Alerta (
         FOREIGN KEY (fkComponente)
         REFERENCES componente(id_componente),
 
-	INDEX idx_alerta_jira_key (jira_key),
+    UNIQUE KEY uq_alerta_evento (fkComponente, registrado_em, nivel_alerta),
+    INDEX idx_alerta_jira_key (jira_key),
     INDEX fk_alerta_componente_idx (fkComponente)
 );
 
@@ -216,5 +217,3 @@ CREATE TABLE indisponibilidade (
 
     INDEX fk_indisponibilidade_dispositivo_idx (fk_dispositivo)
 );
-
-SELECT * FROM usuario;
