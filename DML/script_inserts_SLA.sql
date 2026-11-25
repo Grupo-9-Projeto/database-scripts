@@ -62,7 +62,7 @@ INSERT INTO modelo (
 ),
 (
     2,
-    'Cisco Firepower 1010',
+    'Cisco Firepow+er 1010',
     'FPR1010-NGFW-K9'
 ),
 (
@@ -111,7 +111,7 @@ INSERT INTO dispositivo (
 (
     2,
     3,
-    '192.168.2.1',
+    '192.168.2.1',+
     '00:1A:2B:3C:4D:20',
     'SN-CSCO-FW01',
     'ativo'
@@ -560,7 +560,7 @@ INSERT INTO componente (
     950.00
 );
 
-
+SELECT * FROM empresa_cliente;
 INSERT INTO Contrato_SLA (
     nivel_SLA,
     limite_resposta,
@@ -763,7 +763,63 @@ INSERT INTO usuario_empresa (
     usuario_id,
     empresa_id
 ) VALUES
-(2, 1),
-(2, 2),
-(2, 3),
-(2, 4);
+(6, 1),
+(6, 2),
+(6, 3),
+(6, 4);
+
+select * from usuario;
+select * from empresa_fornecedora;
+UPDATE usuario SET ativo = 1 WHERE id_usuario = 3;
+SELECT * FROM tipo_componente;
+
+INSERT INTO usuario (id_usuario, gestor_id, nome, email, senha_hash, cargo, ativo, fk_empresa_fornecedora) VALUES
+(7, 6, 'Junin da Silva', 'junin.silva@argos.com', 'hash_senha_padrao', 'analista', 1, 1),
+(8, 6, 'Isabella Albuquerque', 'isabella.albuquerque@argos.com', 'hash_senha_padrao', 'analista', 1, 1),
+(9, 6, 'Pedro', 'pedro@argos.com', 'hash_senha_padrao', 'analista', 1, 1),
+(10, 6, 'Lara Pereira', 'lara.pereira@argos.com', 'hash_senha_padrao', 'analista', 1, 1),
+(11, 6, 'Cláudio Lopes', 'claudio.lopes@argos.com', 'hash_senha_padrao', 'analista', 1, 1),
+(12, 6, 'Mariana Costa', 'mariana.costa@argos.com', 'hash_senha_padrao', 'analista', 1, 1),
+(13, 6, 'Carlos Eduardo', 'carlos.eduardo@argos.com', 'hash_senha_padrao', 'analista', 0, 1),
+(14, 6, 'Beatriz Oliveira', 'beatriz.oliveira@argos.com', 'hash_senha_padrao', 'analista', 1, 1),
+(15, 6, 'Gabriel Santos', 'gabriel.santos@argos.com', 'hash_senha_padrao', 'analista', 1, 1),
+(16, 6, 'Fernanda Lima', 'fernanda.lima@argos.com', 'hash_senha_padrao', 'analista', 0, 1),
+(17, 6, 'Rafael Alves', 'rafael.alves@argos.com', 'hash_senha_padrao', 'analista', 1, 1);
+
+delete from usuario where id_usuario = 11;
+
+##SELECT id, nome, email, FROM usuario WHERE id_usuario = 1 ;
+
+USE argos_db;
+SELECT * FROM usuario;
+
+
+SELECT us.id_usuario ,ec.nome_fantasia AS nome_empresa, COUNT(di.id_dispositivo) AS dispositivos_monitorados, 
+																								SUM(CASE WHEN al.nivel_alerta = "critico" THEN 1 ELSE 0 END) AS alerta_critico,
+                                                                                                SUM(CASE WHEN al.nivel_alerta = "atencao" THEN 1 ELSE 0 END) AS alerta_atencao,
+                                                                                                SUM(CASE WHEN al.nivel_alerta = "saudavel" THEN 1 ELSE 0 END) AS alerta_saudavel
+FROM usuario AS us 
+INNER JOIN usuario_empresa AS ue ON us.id_usuario = ue.usuario_id
+INNER JOIN empresa_cliente AS ec ON ue.empresa_id = ec.id_empresa
+INNER JOIN dispositivo AS di ON ec.id_empresa = di.empresa_id
+INNER JOIN componente AS co ON di.id_dispositivo = co.dispositivo_id
+INNER JOIN alerta AS al ON co.id_componente = al.fkComponente
+WHERE id_usuario = 2
+GROUP BY us.id_usuario,ec.nome_fantasia
+ORDER BY us.id_usuario;
+
+
+
+SELECT ec.nome_fantasia, di.endereco_mac AS endereco_mac, ca.nome AS categoria, di.status_dispositivo AS status, COUNT(
+																														 WHEN al.nivel_alerta = 'critico' THEN al.idAlerta
+) AS alertas_criticos FROM usuario AS us 
+INNER JOIN usuario_empresa AS ue ON us.id_usuario = ue.usuario_id
+INNER JOIN empresa_cliente AS ec ON ue.empresa_id = ec.id_empresa
+INNER JOIN dispositivo AS di ON ec.id_empresa = di.empresa_id
+INNER JOIN componente AS co ON di.id_dispositivo = co.dispositivo_id
+INNER JOIN alerta AS al ON co.id_componente = al.fkComponente
+INNER JOIN modelo AS mo ON mo.categoria_id = di.id_dispositivo
+INNER JOIN categoria AS ca ON mo.id_modelo = ca.id_categoria
+WHERE us.id_usuario = 2
+GROUP BY di.numero_serie, ca.nome
+ORDER BY alertas_criticos DESC;
