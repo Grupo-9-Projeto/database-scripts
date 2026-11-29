@@ -1,6 +1,6 @@
 -- =====================================================
 -- ARGOS - criação das tabelas (escopo SLA)
--- Rode ESTE arquivo primeiro e depois o script_inserts_SLA.sql
+-- Rode ESTE arquivo primeiro e depois o script_inserts_prod.sql
 -- ATENÇÃO: os DROP TABLE abaixo apagam as tabelas e os dados
 -- existentes em argos_db para o script poder ser re-executado.
 -- =====================================================
@@ -11,9 +11,9 @@ CREATE DATABASE IF NOT EXISTS argos_db
 
 USE argos_db;
 
-DROP TABLE IF EXISTS Alerta;
 DROP TABLE IF EXISTS alerta;
 DROP TABLE IF EXISTS indisponibilidade;
+DROP TABLE IF EXISTS violacao_sla;
 DROP TABLE IF EXISTS componente;
 DROP TABLE IF EXISTS dispositivo;
 DROP TABLE IF EXISTS Contrato_SLA;
@@ -133,7 +133,10 @@ CREATE TABLE plano_sla (
 CREATE TABLE Contrato_SLA (
     idContrato_SLA INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
     fkEmpresa INT NOT NULL,
-    fkPlano INT NOT NULL,
+    -- Plano base (id 1) usado pelo cadastro de empresa, que não envia um plano
+    fkPlano INT NOT NULL DEFAULT 1,
+    nivel_sla VARCHAR(45) NOT NULL,
+    limite_resposta VARCHAR(45) NOT NULL,
     status_sla VARCHAR(45) NOT NULL DEFAULT 'ativo',
     data_inicio DATE NULL,
     data_fim DATE NULL,
@@ -250,4 +253,36 @@ CREATE TABLE indisponibilidade (
         REFERENCES dispositivo(id_dispositivo),
 
     INDEX fk_indisponibilidade_dispositivo_idx (fk_dispositivo)
+);
+
+
+-- -----------------------------------------------------
+-- Chamados de SLA (histórico usado pelo /pedro)
+-- -----------------------------------------------------
+CREATE TABLE violacao_sla (
+    id_violacao INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
+    dispositivo_id INT NOT NULL,
+    tipo_sla VARCHAR(30) NOT NULL,
+    prioridade VARCHAR(20) NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'aberto',
+    chamado_jira VARCHAR(30),
+    responsavel VARCHAR(250),
+    descricao TEXT,
+    ocorrido_em DATETIME NOT NULL,
+    resolvido_em DATETIME NULL,
+    criacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_violacao_sla_dispositivo
+        FOREIGN KEY (dispositivo_id)
+        REFERENCES dispositivo(id_dispositivo),
+
+    CONSTRAINT chk_violacao_sla_tipo
+        CHECK (tipo_sla IN ('disponibilidade', 'resolucao', 'tempo_resposta')),
+    CONSTRAINT chk_violacao_sla_prioridade
+        CHECK (prioridade IN ('critico', 'alto', 'medio')),
+    CONSTRAINT chk_violacao_sla_status
+        CHECK (status IN ('aberto', 'em_atendimento', 'resolvido')),
+
+    INDEX fk_violacao_sla_dispositivo_idx (dispositivo_id),
+    INDEX violacao_sla_ocorrido_idx (ocorrido_em)
 );
